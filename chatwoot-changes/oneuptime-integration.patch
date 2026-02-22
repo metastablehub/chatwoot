@@ -1,0 +1,88 @@
+diff --git a/app/javascript/dashboard/i18n/locale/en/integrationApps.json b/app/javascript/dashboard/i18n/locale/en/integrationApps.json
+index b91b434f7..128317f2b 100644
+--- a/app/javascript/dashboard/i18n/locale/en/integrationApps.json
++++ b/app/javascript/dashboard/i18n/locale/en/integrationApps.json
+@@ -56,7 +56,8 @@
+       "BUTTON_TEXT": "Disconnect"
+     },
+     "SIDEBAR_DESCRIPTION": {
+-      "DIALOGFLOW": "Dialogflow is a natural language processing platform for building conversational interfaces. Integrating it with {installationName} lets bots handle queries first and transfer them to agents when needed. It helps qualify leads and reduce agent workload by answering FAQs. To add Dialogflow, create a Service Account in Google Console and share the credentials. Refer to the docs for details"
++      "DIALOGFLOW": "Dialogflow is a natural language processing platform for building conversational interfaces. Integrating it with {installationName} lets bots handle queries first and transfer them to agents when needed. It helps qualify leads and reduce agent workload by answering FAQs. To add Dialogflow, create a Service Account in Google Console and share the credentials. Refer to the docs for details",
++      "ONEUPTIME": "OneUptime is an incident management platform. Connecting it with {installationName} lets support agents escalate conversations to on-call engineering teams by creating incidents directly from the conversation. Agents can specify incident severity and track status updates in real time. To connect, enter your OneUptime base URL, Project ID, and API Key from your OneUptime Project Settings."
+     }
+   }
+ }
+diff --git a/config/integration/apps.yml b/config/integration/apps.yml
+index dd5c722a4..85491f658 100644
+--- a/config/integration/apps.yml
++++ b/config/integration/apps.yml
+@@ -208,6 +208,54 @@ shopify:
+   hook_type: account
+   allow_multiple_hooks: false
+ 
++oneuptime:
++  id: oneuptime
++  logo: oneuptime.png
++  i18n_key: oneuptime
++  action: /oneuptime
++  hook_type: account
++  allow_multiple_hooks: false
++  settings_json_schema:
++    {
++      'type': 'object',
++      'properties':
++        {
++          'project_id': { 'type': 'string' },
++          'api_key': { 'type': 'string' },
++          'base_url': { 'type': 'string' },
++        },
++      'required': ['project_id', 'api_key', 'base_url'],
++      'additionalProperties': false,
++    }
++  settings_form_schema:
++    [
++      {
++        'label': 'OneUptime Base URL',
++        'type': 'text',
++        'name': 'base_url',
++        'validation': 'required',
++        'validationName': 'Base URL',
++        'help': 'The URL of your OneUptime instance (e.g. https://oneuptime.com or http://your-host:port)',
++      },
++      {
++        'label': 'Project ID',
++        'type': 'text',
++        'name': 'project_id',
++        'validation': 'required',
++        'validationName': 'Project ID',
++        'help': 'Found in your OneUptime Project Settings',
++      },
++      {
++        'label': 'API Key',
++        'type': 'text',
++        'name': 'api_key',
++        'validation': 'required',
++        'validationName': 'API Key',
++        'help': 'Found in Project Settings > API Keys in OneUptime',
++      },
++    ]
++  visible_properties: ['project_id', 'base_url']
++
+ leadsquared:
+   id: leadsquared
+   feature_flag: crm_integration
+diff --git a/config/locales/en.yml b/config/locales/en.yml
+index 07d9b0e2f..0e75e3297 100644
+--- a/config/locales/en.yml
++++ b/config/locales/en.yml
+@@ -332,6 +332,10 @@ en:
+       name: 'Notion'
+       short_description: 'Integrate databases, documents and pages directly with Captain.'
+       description: 'Connect your Notion workspace to enable Captain to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
++    oneuptime:
++      name: 'OneUptime'
++      short_description: 'Create and track incidents in OneUptime directly from conversations.'
++      description: 'Connect OneUptime to create incidents directly from Chatwoot conversations. Agents can escalate customer issues to on-call engineering teams, specify incident severity, and track incident status updates in real time within the conversation.'
+     shopify:
+       name: 'Shopify'
+       short_description: 'Access order details and customer data from your Shopify store.'

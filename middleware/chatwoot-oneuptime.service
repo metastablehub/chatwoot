@@ -1,0 +1,15 @@
+[Unit]
+Description=Chatwoot-OneUptime Integration Service
+After=network.target chatwoot.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/chatwoot-oneuptime-integration
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=/root/chatwoot-oneuptime-integration/.env
+
+[Install]
+WantedBy=multi-user.target
