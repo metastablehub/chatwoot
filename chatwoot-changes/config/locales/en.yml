@@ -332,10 +332,6 @@ en:
       name: 'Notion'
       short_description: 'Integrate databases, documents and pages directly with Captain.'
       description: 'Connect your Notion workspace to enable Captain to access and generate intelligent responses using content from your databases, documents, and pages to provide more contextual customer support.'
-    oneuptime:
-      name: 'OneUptime'
-      short_description: 'Create and track incidents in OneUptime directly from conversations.'
-      description: 'Connect OneUptime to create incidents directly from Chatwoot conversations. Agents can escalate customer issues to on-call engineering teams, specify incident severity, and track incident status updates in real time within the conversation.'
     shopify:
       name: 'Shopify'
       short_description: 'Access order details and customer data from your Shopify store.'
@@ -344,6 +340,10 @@ en:
       name: 'LeadSquared'
       short_description: 'Sync your contacts and conversations with LeadSquared CRM.'
       description: 'Sync your contacts and conversations with LeadSquared CRM. This integration automatically creates leads in LeadSquared when new contacts are added, and logs conversation activity to provide your sales team with complete context.'
+    oneuptime:
+      name: 'OneUptime'
+      short_description: 'Create and manage incidents from conversations.'
+      description: 'Connect your OneUptime project to create and manage incidents directly from Chatwoot conversations. Support agents can trigger incident creation using /oncall commands.'
   captain:
     copilot_message_required: Message is required
     copilot_error: 'Please connect an assistant to this inbox to use Copilot'

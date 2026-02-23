@@ -1,0 +1,383 @@
+@import 'reset';
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import 'shared/assets/fonts/widget_fonts';
+@import 'views/conversation';
+
+html,
+body {
+  @apply antialiased h-full;
+}
+
+.is-mobile {
+  display: block;
+
+  .actions {
+    .close-button {
+      display: block !important;
+    }
+
+    .new-window--button {
+      display: none !important;
+    }
+  }
+}
+
+.is-bubble-hidden {
+  .actions {
+    .close-button {
+      display: block !important;
+    }
+  }
+}
+
+.message-content {
+  ul {
+    list-style: disc;
+    @apply ltr:pl-3 rtl:pr-3;
+  }
+
+  ol {
+    list-style: decimal;
+    @apply ltr:pl-4 rtl:pr-4;
+  }
+}
+
+.is-flat-design {
+  .chat-bubble {
+    border-radius: 0 !important;
+    box-shadow: none;
+  }
+
+  button {
+    border-radius: 0 !important;
+  }
+
+  input {
+    border-radius: 0;
+  }
+
+  .chat-message--input {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    &.is-focused {
+      box-shadow: none !important;
+    }
+  }
+}
+
+label {
+  @apply block font-medium py-1 px-0 capitalize;
+}
+
+input:not(.reset-base),
+textarea:not(.reset-base) {
+  font-family: inherit;
+  @apply rounded-lg box-border bg-n-background dark:bg-n-alpha-2 border-none outline outline-1 outline-offset-[-1px] outline-n-weak block text-base leading-[1.5] p-2.5 w-full text-n-slate-12 focus:outline-n-brand focus:ring-1 focus:ring-n-brand;
+
+  &:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  &:placeholder-shown {
+    @apply text-ellipsis;
+  }
+}
+
+textarea {
+  resize: none;
+}
+
+select:not(.reset-base) {
+  @apply bg-n-background dark:bg-n-alpha-2 w-full p-2.5 border-none outline outline-1 outline-offset-[-1px] outline-n-weak rounded-lg text-n-slate-12 text-base ltr:pr-10 rtl:pl-10 font-normal ltr:bg-[right_-1.6rem_center] rtl:bg-[left_-1.6rem_center] focus:outline-n-brand focus:ring-1 focus:ring-n-brand;
+
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' version='1.1' width='32' height='24' viewBox='0 0 32 24'><polygon points='0,0 32,0 16,24' style='fill: rgb%28110, 111, 115%29'></polygon></svg>");
+  background-origin: content-box;
+  background-repeat: no-repeat;
+  background-size: 9px 6px;
+  font-family: inherit;
+}
+
+p code {
+  @apply bg-n-slate-3 dark:bg-n-alpha-2 text-n-slate-11 text-sm inline-block rounded py-px px-1;
+}
+
+pre {
+  @apply bg-n-slate-3 dark:bg-n-alpha-2 text-n-slate-11 overflow-y-auto rounded-md p-2 mt-1 mb-2 block leading-[1.5] whitespace-pre-wrap;
+
+  code {
+    @apply bg-transparent text-n-slate-11 p-0 text-sm;
+  }
+}
+
+blockquote {
+  @apply ltr:border-l-4 rtl:border-r-4 border-n-slate-3 dark:border-n-alpha-2 border-solid my-1 px-0 text-n-slate-11 py-1 ltr:pr-2 rtl:pr-4 ltr:pl-4 rtl:pl-2;
+}
+
+.button {
+  @apply appearance-none bg-n-brand border border-solid border-n-brand text-white cursor-pointer inline-block text-sm h-10 leading-none outline-none outline-0 py-1 px-4 text-center no-underline select-none align-middle whitespace-nowrap;
+
+  &:focus,
+  &:hover {
+    @apply no-underline border-n-brand brightness-110;
+  }
+
+  &:active,
+  &.active {
+    @apply no-underline border-n-brand brightness-125;
+  }
+
+  &[disabled],
+  &:disabled,
+  &.disabled {
+    cursor: default;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &.small {
+    @apply text-xs h-6 py-1 px-3;
+  }
+
+  &.large {
+    @apply text-base h-12 py-2 px-6;
+  }
+
+  &.block {
+    width: 100%;
+  }
+
+  &.transparent {
+    background: transparent;
+    border: 0;
+    height: auto;
+  }
+
+  &.compact {
+    padding: 0;
+  }
+}
+
+// scss-lint:disable PropertySortOrder
+// Theme: shadcn Neutral — monochrome widget palette
+@layer base {
+  // NEXT COLORS START
+  :root {
+    // slate → pure neutral gray
+    --slate-1: 252 252 252;
+    --slate-2: 249 249 249;
+    --slate-3: 245 245 245;
+    --slate-4: 240 240 240;
+    --slate-5: 232 232 232;
+    --slate-6: 224 224 224;
+    --slate-7: 206 206 206;
+    --slate-8: 187 187 187;
+    --slate-9: 141 141 141;
+    --slate-10: 131 131 131;
+    --slate-11: 115 115 115;
+    --slate-12: 10 10 10;
+
+    // iris → neutral
+    --iris-1: 252 252 252;
+    --iris-2: 249 249 249;
+    --iris-3: 245 245 245;
+    --iris-4: 240 240 240;
+    --iris-5: 232 232 232;
+    --iris-6: 217 217 217;
+    --iris-7: 187 187 187;
+    --iris-8: 141 141 141;
+    --iris-9: 64 64 64;
+    --iris-10: 55 55 55;
+    --iris-11: 45 45 45;
+    --iris-12: 23 23 23;
+
+    // ruby → destructive
+    --ruby-1: 255 252 252;
+    --ruby-2: 255 246 246;
+    --ruby-3: 254 235 235;
+    --ruby-4: 255 220 220;
+    --ruby-5: 253 205 205;
+    --ruby-6: 244 191 191;
+    --ruby-7: 235 172 172;
+    --ruby-8: 220 140 140;
+    --ruby-9: 220 38 38;
+    --ruby-10: 200 30 30;
+    --ruby-11: 180 25 25;
+    --ruby-12: 90 15 15;
+
+    // amber
+    --amber-1: 254 253 251;
+    --amber-2: 254 251 233;
+    --amber-3: 255 247 194;
+    --amber-4: 255 238 156;
+    --amber-5: 251 229 119;
+    --amber-6: 243 214 115;
+    --amber-7: 233 193 98;
+    --amber-8: 226 163 54;
+    --amber-9: 255 197 61;
+    --amber-10: 255 186 24;
+    --amber-11: 171 100 0;
+    --amber-12: 79 52 34;
+
+    // teal
+    --teal-1: 250 254 253;
+    --teal-2: 243 251 249;
+    --teal-3: 224 248 243;
+    --teal-4: 204 243 234;
+    --teal-5: 184 234 224;
+    --teal-6: 161 222 210;
+    --teal-7: 131 205 193;
+    --teal-8: 83 185 171;
+    --teal-9: 18 165 148;
+    --teal-10: 13 155 138;
+    --teal-11: 0 133 115;
+    --teal-12: 13 61 56;
+
+    // gray → pure neutral
+    --gray-1: 252 252 252;
+    --gray-2: 249 249 249;
+    --gray-3: 245 245 245;
+    --gray-4: 240 240 240;
+    --gray-5: 232 232 232;
+    --gray-6: 224 224 224;
+    --gray-7: 206 206 206;
+    --gray-8: 187 187 187;
+    --gray-9: 141 141 141;
+    --gray-10: 131 131 131;
+    --gray-11: 115 115 115;
+    --gray-12: 10 10 10;
+
+    --background-color: 255 255 255;
+    --text-blue: 10 10 10;
+    --border-container: 229 229 229;
+    --border-strong: 229 229 229;
+    --border-weak: 229 229 229;
+    --solid-1: 255 255 255;
+    --solid-2: 255 255 255;
+    --solid-3: 255 255 255;
+    --solid-active: 245 245 245;
+    --solid-amber: 255 228 181;
+    --solid-blue: 245 245 245;
+    --solid-iris: 245 245 245;
+
+    --alpha-1: 215, 215, 215, 0.22;
+    --alpha-2: 200, 200, 200, 0.15;
+    --alpha-3: 255, 255, 255, 0.96;
+    --black-alpha-1: 0, 0, 0, 0.12;
+    --black-alpha-2: 0, 0, 0, 0.04;
+    --border-blue: 23, 23, 23, 0.5;
+    --white-alpha: 255, 255, 255, 0.8;
+  }
+
+  .dark {
+    // slate → pure neutral dark
+    --slate-1: 10 10 10;
+    --slate-2: 15 15 15;
+    --slate-3: 23 23 23;
+    --slate-4: 32 32 32;
+    --slate-5: 38 38 38;
+    --slate-6: 45 45 45;
+    --slate-7: 55 55 55;
+    --slate-8: 72 72 72;
+    --slate-9: 110 110 110;
+    --slate-10: 131 131 131;
+    --slate-11: 163 163 163;
+    --slate-12: 250 250 250;
+
+    // iris → neutral dark
+    --iris-1: 10 10 10;
+    --iris-2: 15 15 15;
+    --iris-3: 23 23 23;
+    --iris-4: 32 32 32;
+    --iris-5: 38 38 38;
+    --iris-6: 45 45 45;
+    --iris-7: 64 64 64;
+    --iris-8: 96 96 96;
+    --iris-9: 163 163 163;
+    --iris-10: 180 180 180;
+    --iris-11: 200 200 200;
+    --iris-12: 240 240 240;
+
+    // ruby → destructive dark
+    --ruby-1: 25 15 15;
+    --ruby-2: 35 20 20;
+    --ruby-3: 55 20 20;
+    --ruby-4: 75 20 20;
+    --ruby-5: 90 25 25;
+    --ruby-6: 110 35 35;
+    --ruby-7: 135 50 50;
+    --ruby-8: 175 65 65;
+    --ruby-9: 220 50 50;
+    --ruby-10: 230 70 70;
+    --ruby-11: 255 140 140;
+    --ruby-12: 254 210 210;
+
+    // amber → dark
+    --amber-1: 22 18 12;
+    --amber-2: 29 24 15;
+    --amber-3: 48 32 8;
+    --amber-4: 63 39 0;
+    --amber-5: 77 48 0;
+    --amber-6: 92 61 5;
+    --amber-7: 113 79 25;
+    --amber-8: 143 100 36;
+    --amber-9: 255 197 61;
+    --amber-10: 255 214 10;
+    --amber-11: 255 202 22;
+    --amber-12: 255 231 179;
+
+    // teal → dark
+    --teal-1: 13 21 20;
+    --teal-2: 17 28 27;
+    --teal-3: 13 45 42;
+    --teal-4: 2 59 55;
+    --teal-5: 8 72 67;
+    --teal-6: 20 87 80;
+    --teal-7: 28 105 97;
+    --teal-8: 32 126 115;
+    --teal-9: 18 165 148;
+    --teal-10: 14 179 158;
+    --teal-11: 11 216 182;
+    --teal-12: 173 240 221;
+
+    // gray → pure neutral dark
+    --gray-1: 10 10 10;
+    --gray-2: 15 15 15;
+    --gray-3: 23 23 23;
+    --gray-4: 32 32 32;
+    --gray-5: 38 38 38;
+    --gray-6: 45 45 45;
+    --gray-7: 55 55 55;
+    --gray-8: 72 72 72;
+    --gray-9: 110 110 110;
+    --gray-10: 131 131 131;
+    --gray-11: 163 163 163;
+    --gray-12: 250 250 250;
+
+    --background-color: 10 10 10;
+    --border-strong: 38 38 38;
+    --border-weak: 38 38 38;
+    --solid-1: 10 10 10;
+    --solid-2: 15 15 15;
+    --solid-3: 23 23 23;
+    --solid-active: 38 38 38;
+    --solid-amber: 56 50 41;
+    --solid-blue: 38 38 38;
+    --solid-iris: 32 32 32;
+    --text-blue: 250 250 250;
+
+    --alpha-1: 35, 35, 35, 0.8;
+    --alpha-2: 150, 150, 150, 0.15;
+    --alpha-3: 23, 23, 23, 0.9;
+    --black-alpha-1: 0, 0, 0, 0.3;
+    --black-alpha-2: 0, 0, 0, 0.2;
+    --border-blue: 250, 250, 250, 0.5;
+    --border-container: 255, 255, 255, 0;
+    --white-alpha: 255, 255, 255, 0.1;
+  }
+}

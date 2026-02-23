@@ -208,54 +208,6 @@ shopify:
   hook_type: account
   allow_multiple_hooks: false
 
-oneuptime:
-  id: oneuptime
-  logo: oneuptime.png
-  i18n_key: oneuptime
-  action: /oneuptime
-  hook_type: account
-  allow_multiple_hooks: false
-  settings_json_schema:
-    {
-      'type': 'object',
-      'properties':
-        {
-          'project_id': { 'type': 'string' },
-          'api_key': { 'type': 'string' },
-          'base_url': { 'type': 'string' },
-        },
-      'required': ['project_id', 'api_key', 'base_url'],
-      'additionalProperties': false,
-    }
-  settings_form_schema:
-    [
-      {
-        'label': 'OneUptime Base URL',
-        'type': 'text',
-        'name': 'base_url',
-        'validation': 'required',
-        'validationName': 'Base URL',
-        'help': 'The URL of your OneUptime instance (e.g. https://oneuptime.com or http://your-host:port)',
-      },
-      {
-        'label': 'Project ID',
-        'type': 'text',
-        'name': 'project_id',
-        'validation': 'required',
-        'validationName': 'Project ID',
-        'help': 'Found in your OneUptime Project Settings',
-      },
-      {
-        'label': 'API Key',
-        'type': 'text',
-        'name': 'api_key',
-        'validation': 'required',
-        'validationName': 'API Key',
-        'help': 'Found in Project Settings > API Keys in OneUptime',
-      },
-    ]
-  visible_properties: ['project_id', 'base_url']
-
 leadsquared:
   id: leadsquared
   feature_flag: crm_integration
@@ -332,3 +284,44 @@ leadsquared:
       'conversation_activity_score',
       'transcript_activity_score',
     ]
+oneuptime:
+  id: oneuptime
+  logo: oneuptime.png
+  logo_dark: oneuptime-dark.png
+  i18n_key: oneuptime
+  action:
+  hook_type: account
+  allow_multiple_hooks: false
+  settings_json_schema:
+    {
+      'type': 'object',
+      'properties':
+        {
+          'base_url': { 'type': 'string' },
+          'project_id': { 'type': 'string' },
+          'api_key': { 'type': 'string' },
+        },
+      'required': ['base_url', 'project_id', 'api_key'],
+    }
+  settings_form_schema:
+    [
+      {
+        'label': 'OneUptime Base URL',
+        'type': 'text',
+        'name': 'base_url',
+        'placeholder': 'https://oneuptime.example.com',
+      },
+      {
+        'label': 'Project ID',
+        'type': 'text',
+        'name': 'project_id',
+        'placeholder': 'Your OneUptime Project ID',
+      },
+      {
+        'label': 'API Key',
+        'type': 'text',
+        'name': 'api_key',
+        'placeholder': 'Your OneUptime API Key',
+      },
+    ]
+  visible_properties: ['base_url', 'project_id', 'api_key']
