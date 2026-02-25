@@ -1,0 +1,311 @@
+// scss-lint:disable PropertySortOrder
+// Theme: shadcn Neutral — monochrome, zero-hue palette
+@layer base {
+  // NEXT COLORS START
+  :root {
+    // slate → pure neutral gray (no blue tint)
+    --slate-1: 252 252 252;
+    --slate-2: 249 249 249;
+    --slate-3: 245 245 245;
+    --slate-4: 240 240 240;
+    --slate-5: 232 232 232;
+    --slate-6: 224 224 224;
+    --slate-7: 206 206 206;
+    --slate-8: 187 187 187;
+    --slate-9: 141 141 141;
+    --slate-10: 131 131 131;
+    --slate-11: 115 115 115;
+    --slate-12: 10 10 10;
+
+    // iris → neutral (used for some accents)
+    --iris-1: 252 252 252;
+    --iris-2: 249 249 249;
+    --iris-3: 245 245 245;
+    --iris-4: 240 240 240;
+    --iris-5: 232 232 232;
+    --iris-6: 217 217 217;
+    --iris-7: 187 187 187;
+    --iris-8: 141 141 141;
+    --iris-9: 64 64 64;
+    --iris-10: 55 55 55;
+    --iris-11: 45 45 45;
+    --iris-12: 23 23 23;
+
+    // blue → neutral primary (near-black actions)
+    --blue-1: 252 252 252;
+    --blue-2: 249 249 249;
+    --blue-3: 245 245 245;
+    --blue-4: 240 240 240;
+    --blue-5: 232 232 232;
+    --blue-6: 212 212 212;
+    --blue-7: 187 187 187;
+    --blue-8: 115 115 115;
+    --blue-9: 23 23 23;
+    --blue-10: 15 15 15;
+    --blue-11: 23 23 23;
+    --blue-12: 10 10 10;
+
+    // ruby → destructive red (kept for error/destructive states)
+    --ruby-1: 255 252 252;
+    --ruby-2: 255 246 246;
+    --ruby-3: 254 235 235;
+    --ruby-4: 255 220 220;
+    --ruby-5: 253 205 205;
+    --ruby-6: 244 191 191;
+    --ruby-7: 235 172 172;
+    --ruby-8: 220 140 140;
+    --ruby-9: 220 38 38;
+    --ruby-10: 200 30 30;
+    --ruby-11: 180 25 25;
+    --ruby-12: 90 15 15;
+
+    // amber → kept for warnings
+    --amber-1: 254 253 251;
+    --amber-2: 254 251 233;
+    --amber-3: 255 247 194;
+    --amber-4: 255 238 156;
+    --amber-5: 251 229 119;
+    --amber-6: 243 214 115;
+    --amber-7: 233 193 98;
+    --amber-8: 226 163 54;
+    --amber-9: 255 197 61;
+    --amber-10: 255 186 24;
+    --amber-11: 171 100 0;
+    --amber-12: 79 52 34;
+
+    // teal → kept for success states
+    --teal-1: 250 254 253;
+    --teal-2: 243 251 249;
+    --teal-3: 224 248 243;
+    --teal-4: 204 243 234;
+    --teal-5: 184 234 224;
+    --teal-6: 161 222 210;
+    --teal-7: 131 205 193;
+    --teal-8: 83 185 171;
+    --teal-9: 18 165 148;
+    --teal-10: 13 155 138;
+    --teal-11: 0 133 115;
+    --teal-12: 13 61 56;
+
+    // gray → pure neutral (identical to slate now)
+    --gray-1: 252 252 252;
+    --gray-2: 249 249 249;
+    --gray-3: 245 245 245;
+    --gray-4: 240 240 240;
+    --gray-5: 232 232 232;
+    --gray-6: 224 224 224;
+    --gray-7: 206 206 206;
+    --gray-8: 187 187 187;
+    --gray-9: 141 141 141;
+    --gray-10: 131 131 131;
+    --gray-11: 115 115 115;
+    --gray-12: 10 10 10;
+
+    // violet → neutral
+    --violet-1: 252 252 252;
+    --violet-2: 249 249 249;
+    --violet-3: 245 245 245;
+    --violet-4: 240 240 240;
+    --violet-5: 232 232 232;
+    --violet-6: 217 217 217;
+    --violet-7: 187 187 187;
+    --violet-8: 141 141 141;
+    --violet-9: 64 64 64;
+    --violet-10: 55 55 55;
+    --violet-11: 45 45 45;
+    --violet-12: 23 23 23;
+
+    --background-color: 240 240 240;
+    --surface-1: 255 255 255;
+    --surface-2: 255 255 255;
+    --surface-active: 245 245 245;
+    --background-input-box: 0, 0, 0, 0.03;
+    --text-blue: 10 10 10;
+    --text-purple: 10 10 10;
+    --text-amber: 37 24 1;
+    --border-container: 229 229 229;
+    --border-strong: 229 229 229;
+    --border-weak: 229 229 229;
+    --border-blue-strong: 23 23 23;
+    --solid-1: 255 255 255;
+    --solid-2: 255 255 255;
+    --solid-3: 255 255 255;
+    --solid-active: 245 245 245;
+    --solid-amber: 255 228 181;
+    --solid-blue: 245 245 245;
+    --solid-blue-2: 252 252 252;
+    --solid-iris: 245 245 245;
+    --solid-purple: 245 245 245;
+    --solid-red: 254 200 201;
+    --solid-amber-button: 255 221 141;
+    --card-color: 255 255 255;
+    --overlay: 0, 0, 0, 0.12;
+    --overlay-avatar: 255, 255, 255, 0.67;
+    --button-color: 255 255 255;
+    --button-hover-color: 255, 255, 255, 0.2;
+    --label-background: 245 245 245;
+    --label-border: 0, 0, 0, 0.04;
+
+    --alpha-1: 215, 215, 215, 0.22;
+    --alpha-2: 200, 200, 200, 0.22;
+    --alpha-3: 255, 255, 255, 0.96;
+    --black-alpha-1: 0, 0, 0, 0.12;
+    --black-alpha-2: 0, 0, 0, 0.04;
+    --border-blue: 23, 23, 23, 0.5;
+    --white-alpha: 255, 255, 255, 0.8;
+  }
+
+  .dark {
+    // slate → pure neutral dark
+    --slate-1: 10 10 10;
+    --slate-2: 15 15 15;
+    --slate-3: 23 23 23;
+    --slate-4: 32 32 32;
+    --slate-5: 38 38 38;
+    --slate-6: 45 45 45;
+    --slate-7: 55 55 55;
+    --slate-8: 72 72 72;
+    --slate-9: 110 110 110;
+    --slate-10: 131 131 131;
+    --slate-11: 163 163 163;
+    --slate-12: 250 250 250;
+
+    // iris → neutral dark
+    --iris-1: 10 10 10;
+    --iris-2: 15 15 15;
+    --iris-3: 23 23 23;
+    --iris-4: 32 32 32;
+    --iris-5: 38 38 38;
+    --iris-6: 45 45 45;
+    --iris-7: 64 64 64;
+    --iris-8: 96 96 96;
+    --iris-9: 163 163 163;
+    --iris-10: 180 180 180;
+    --iris-11: 200 200 200;
+    --iris-12: 240 240 240;
+
+    // blue → neutral primary dark (light text as primary)
+    --blue-1: 10 10 10;
+    --blue-2: 15 15 15;
+    --blue-3: 23 23 23;
+    --blue-4: 32 32 32;
+    --blue-5: 38 38 38;
+    --blue-6: 55 55 55;
+    --blue-7: 72 72 72;
+    --blue-8: 110 110 110;
+    --blue-9: 250 250 250;
+    --blue-10: 240 240 240;
+    --blue-11: 250 250 250;
+    --blue-12: 250 250 250;
+
+    // ruby → destructive dark
+    --ruby-1: 25 15 15;
+    --ruby-2: 35 20 20;
+    --ruby-3: 55 20 20;
+    --ruby-4: 75 20 20;
+    --ruby-5: 90 25 25;
+    --ruby-6: 110 35 35;
+    --ruby-7: 135 50 50;
+    --ruby-8: 175 65 65;
+    --ruby-9: 220 50 50;
+    --ruby-10: 230 70 70;
+    --ruby-11: 255 140 140;
+    --ruby-12: 254 210 210;
+
+    // amber → kept for warnings (dark)
+    --amber-1: 22 18 12;
+    --amber-2: 29 24 15;
+    --amber-3: 48 32 8;
+    --amber-4: 63 39 0;
+    --amber-5: 77 48 0;
+    --amber-6: 92 61 5;
+    --amber-7: 113 79 25;
+    --amber-8: 143 100 36;
+    --amber-9: 255 197 61;
+    --amber-10: 255 214 10;
+    --amber-11: 255 202 22;
+    --amber-12: 255 231 179;
+
+    // teal → kept for success (dark)
+    --teal-1: 13 21 20;
+    --teal-2: 17 28 27;
+    --teal-3: 13 45 42;
+    --teal-4: 2 59 55;
+    --teal-5: 8 72 67;
+    --teal-6: 20 87 80;
+    --teal-7: 28 105 97;
+    --teal-8: 32 126 115;
+    --teal-9: 18 165 148;
+    --teal-10: 14 179 158;
+    --teal-11: 11 216 182;
+    --teal-12: 173 240 221;
+
+    // gray → pure neutral dark
+    --gray-1: 10 10 10;
+    --gray-2: 15 15 15;
+    --gray-3: 23 23 23;
+    --gray-4: 32 32 32;
+    --gray-5: 38 38 38;
+    --gray-6: 45 45 45;
+    --gray-7: 55 55 55;
+    --gray-8: 72 72 72;
+    --gray-9: 110 110 110;
+    --gray-10: 131 131 131;
+    --gray-11: 163 163 163;
+    --gray-12: 250 250 250;
+
+    // violet → neutral dark
+    --violet-1: 10 10 10;
+    --violet-2: 15 15 15;
+    --violet-3: 23 23 23;
+    --violet-4: 32 32 32;
+    --violet-5: 38 38 38;
+    --violet-6: 45 45 45;
+    --violet-7: 64 64 64;
+    --violet-8: 96 96 96;
+    --violet-9: 163 163 163;
+    --violet-10: 180 180 180;
+    --violet-11: 200 200 200;
+    --violet-12: 240 240 240;
+
+    --background-color: 10 10 10;
+    --surface-1: 10 10 10;
+    --surface-2: 10 10 10;
+    --surface-active: 38 38 38;
+    --background-input-box: 255, 255, 255, 0.02;
+    --text-blue: 250 250 250;
+    --text-purple: 240 240 240;
+    --text-amber: 255 247 234;
+    --border-strong: 38 38 38;
+    --border-weak: 38 38 38;
+    --border-blue-strong: 250 250 250;
+    --solid-1: 10 10 10;
+    --solid-2: 15 15 15;
+    --solid-3: 23 23 23;
+    --solid-active: 38 38 38;
+    --solid-amber: 56 50 41;
+    --solid-blue: 38 38 38;
+    --solid-blue-2: 15 15 15;
+    --solid-iris: 32 32 32;
+    --solid-purple: 32 32 32;
+    --solid-red: 90 33 34;
+    --solid-amber-button: 255 221 141;
+    --card-color: 10 10 10;
+    --overlay: 0, 0, 0, 0.4;
+    --overlay-avatar: 0, 0, 0, 0.05;
+    --button-color: 32 32 32;
+    --button-hover-color: 0, 0, 0, 0.15;
+    --label-background: 23 23 23;
+    --label-border: 255, 255, 255, 0.03;
+
+    --alpha-1: 35, 35, 35, 0.8;
+    --alpha-2: 150, 150, 150, 0.12;
+    --alpha-3: 23, 23, 23, 0.95;
+    --black-alpha-1: 0, 0, 0, 0.3;
+    --black-alpha-2: 0, 0, 0, 0.2;
+    --border-blue: 250, 250, 250, 0.5;
+    --border-container: 255, 255, 255, 0;
+    --white-alpha: 255, 255, 255, 0.1;
+  }
+}
+// NEXT COLORS END
