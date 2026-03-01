@@ -29,7 +29,7 @@ services:
       retries: 10
 
   base: &base
-    image: ghcr.io/metastablehub/customersupport:latest
+    image: ghcr.io/metastablehub/customersupport:v2.0-zero-config
     env_file: .env
     volumes:
       - storage_data:/app/storage
@@ -91,7 +91,7 @@ services:
     restart: always
 
   middleware:
-    image: ghcr.io/metastablehub/customersupport-middleware:latest
+    image: ghcr.io/metastablehub/customersupport-middleware:v2.0-zero-config
     depends_on:
       rails:
         condition: service_healthy
